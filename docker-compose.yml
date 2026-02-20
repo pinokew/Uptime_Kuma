@@ -1,0 +1,22 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:${UPTIME_KUMA_VERSION}
+    container_name: uptime-kuma
+    restart: unless-stopped
+    volumes:
+      - ${VOL_KUMA_PATH:-/srv/DSpace-volumes/uptime-kuma}:/app/data
+    environment:
+      - TZ=Europe/Kyiv
+    networks:
+      - dspacenet
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.kuma.rule=Host(`${HOST}`)"
+      - "traefik.http.routers.kuma.entrypoints=web"
+      - "traefik.http.routers.kuma.priority=50"
+      - "traefik.http.services.kuma.loadbalancer.server.port=3001"
+
+networks:
+  dspacenet:
+    external: true
+    name: dspacenet
