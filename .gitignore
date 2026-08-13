@@ -7,5 +7,5 @@
 *.log
 logs/
 **/logs/
-
+data
 archive/
